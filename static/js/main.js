@@ -330,10 +330,26 @@ const toTermBtn = document.getElementById('toTerminalBtn');
 const pgSection = document.getElementById('playground');
 if (toTermBtn) {
   toTermBtn.addEventListener('click', () => {
-    if (pgSection) pgSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    const behavior = reducedMotion ? 'auto' : 'smooth';
+    const scrollToBottom = (smooth = false) => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth ? behavior : 'auto' });
+    };
+
+    scrollToBottom(true);
     setTimeout(() => {
       const pi = document.getElementById('playInput');
       if (pi) pi.focus({ preventScroll: true });
+      // Mobile keyboards shrink or overlay the viewport after focus; re-pin
+      // the page to the bottom so the terminal input stays visible.
+      scrollToBottom(false);
+      requestAnimationFrame(() => scrollToBottom(false));
+      if (window.visualViewport) {
+        const onResize = () => {
+          if (document.activeElement === pi) scrollToBottom(false);
+        };
+        visualViewport.addEventListener('resize', onResize);
+        setTimeout(() => visualViewport.removeEventListener('resize', onResize), 1200);
+      }
       toast("you found the terminal — try 'help' ✦");
     }, reducedMotion ? 0 : 650);
   });

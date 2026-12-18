@@ -130,7 +130,7 @@ main,nav,footer{position:relative;z-index:2}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.3}}
 .nav-clock{color:var(--dim)}
-#burger{display:none;background:none;border:1px solid var(--line-strong);color:var(--txt);border-radius:8px;padding:6px 12px;font-size:18px}
+#burger{display:none;background:none;border:1px solid var(--line-strong);color:var(--txt);border-radius:8px;padding:6px 12px;font-size:18px;margin-left:auto}
 #mobileMenu{display:none;flex-direction:column;gap:4px;padding:12px 24px;background:#08070df2;border-bottom:1px solid var(--line-strong);position:relative;z-index:49;font-family:var(--mono)}
 #mobileMenu.open{display:flex} #mobileMenu a{padding:10px 0;color:var(--dim);border-bottom:1px dashed var(--line)}
 

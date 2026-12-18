@@ -14,7 +14,8 @@ const preEl = document.getElementById('preloader'); // cached: skip star work wh
 function resize() {
   W = canvas.width = innerWidth;
   H = canvas.height = innerHeight;
-  const n = Math.min(220, Math.floor(W * H / 9000));
+  const small = W < 620;
+  const n = Math.min(small ? 90 : 220, Math.floor(W * H / (small ? 15000 : 9000)));
   stars = Array.from({ length: n }, () => ({
     x: Math.random() * W,
     y: Math.random() * H,
@@ -25,7 +26,11 @@ function resize() {
   }));
 }
 resize();
-addEventListener('resize', resize);
+let resizeQueued = false;
+addEventListener('resize', () => {
+  if (resizeQueued) return; resizeQueued = true;
+  requestAnimationFrame(() => { resizeQueued = false; resize(); });
+}, { passive: true });
 
 function spawnMeteor() {
   const x = Math.random() * W * 0.8 + W * 0.1;
@@ -35,7 +40,7 @@ function spawnMeteor() {
 let lastMeteor = 0;
 function frame(t) {
   requestAnimationFrame(frame);
-  if (!starsOn || !preEl.classList.contains('hide')) return; // boot overlay on top: draw nothing
+  if (!starsOn || document.hidden || !preEl.classList.contains('hide')) return; // hidden tab or boot overlay: draw nothing
   if (reducedMotion) { // static sky, no animation
     ctx.clearRect(0, 0, W, H);
     stars.forEach(s => {
@@ -105,6 +110,7 @@ const glow = document.getElementById('cursorGlow');
 const dot = document.getElementById('cursorDot');
 let cx = innerWidth / 2, cy = innerHeight * 0.3, glowQueued = false;
 addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
   cx = e.clientX; cy = e.clientY;
   if (glowQueued) return; glowQueued = true;
   requestAnimationFrame(() => {
@@ -154,15 +160,25 @@ const bootLines = [
 const bootLog = document.getElementById('bootLog');
 const bootFill = document.getElementById('bootFill');
 let bootDone = false;
-function finishBoot() { if (bootDone) return; bootDone = true; document.getElementById('preloader').classList.add('hide'); }
+let bootSeen = false;
+try { bootSeen = sessionStorage.getItem('pf-booted') === '1'; } catch { /* private mode */ }
+const compactBoot = matchMedia('(max-width: 620px), (prefers-reduced-motion: reduce)').matches;
+function finishBoot() {
+  if (bootDone) return; bootDone = true;
+  try { sessionStorage.setItem('pf-booted', '1'); } catch { /* private mode */ }
+  document.getElementById('preloader').classList.add('hide');
+}
+if (bootSeen) finishBoot();
 (async () => {
+  if (bootSeen) return;
+  const step = compactBoot ? 80 : 220;
   for (let i = 0; i < bootLines.length; i++) {
     if (bootDone) break;
     const d = document.createElement('div'); d.textContent = bootLines[i]; bootLog.appendChild(d);
     bootFill.style.width = ((i + 1) / bootLines.length * 100) + '%';
-    await new Promise(r => setTimeout(r, 220));
+    await new Promise(r => setTimeout(r, step));
   }
-  await new Promise(r => setTimeout(r, 350));
+  if (!bootDone) await new Promise(r => setTimeout(r, compactBoot ? 120 : 350));
   finishBoot();
 })();
 addEventListener('keydown', e => { if (!bootDone) finishBoot(); });
@@ -249,6 +265,7 @@ setInterval(() => {
 document.querySelectorAll('.tilt').forEach(card => {
   let queued = false;
   card.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
     if (queued) return; queued = true;
     const x = e.clientX, y = e.clientY;
     requestAnimationFrame(() => {
@@ -263,6 +280,7 @@ document.querySelectorAll('.tilt').forEach(card => {
 document.querySelectorAll('.magnetic').forEach(btn => {
   let queued = false;
   btn.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
     if (queued) return; queued = true;
     const x = e.clientX, y = e.clientY;
     requestAnimationFrame(() => {
@@ -303,7 +321,7 @@ if (themeBtn) themeBtn.onclick = () => cycleTheme();
 function copyText(txt, msg) {
   navigator.clipboard?.writeText(txt).then(() => toast(msg || 'copied ✓')).catch(() => toast('copy failed'));
 }
-document.getElementById('copyEmailBtn').onclick = () => copyText('amirrezasaadi0509@gmail.com', '$ email copied to clipboard ✓');
+document.getElementById('copyEmailBtn').onclick = () => copyText('Amirrezasaadi@proton.me', '$ email copied to clipboard ✓');
 document.getElementById('copyAboutBtn').onclick = () => copyText(document.getElementById('aboutCode').innerText, 'about.go copied ✓');
 document.getElementById('copyApiBtn').onclick = () => copyText(document.getElementById('apiOut').innerText, 'response copied ✓');
 
@@ -394,7 +412,11 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
     const j = await r.json();
     st.textContent = '$ ' + (j.message || 'sent ✓'); f.reset(); toast('message sent ✓');
   } catch {
-    st.textContent = '$ mailto:amirrezasaadi0509@gmail.com — (start `go run .` to enable API send)';
+    const subject = encodeURIComponent('Portfolio contact from ' + payload.name);
+    const body = encodeURIComponent(payload.message + '\n\n— ' + payload.name + ' <' + payload.email + '>');
+    st.textContent = '$ opening your email app…';
+    window.location.href = 'mailto:Amirrezasaadi@proton.me?subject=' + subject + '&body=' + body;
+    toast('opening email app ✓');
   }
   btn.textContent = 'send --message'; btn.disabled = false;
 });
@@ -411,8 +433,8 @@ const palCmds = [
   { n: 'go → education', run: () => location.hash = '#education' },
   { n: 'go → contact', run: () => location.hash = '#contact' },
   { n: 'open github ↗', run: () => open('https://github.com/AmirrezaSaadi', '_blank') },
-  { n: 'open grpc-user-validation repo', run: () => open('https://github.com/AmirrezaSaadi/gRPC-user-validation', '_blank') },
-  { n: 'copy email', run: () => copyText('amirrezasaadi0509@gmail.com', '$ email copied ✓') },
+  { n: 'open gaze-editor repo', run: () => open('https://github.com/AmirrezaSaadi/gaze-editor', '_blank') },
+  { n: 'copy email', run: () => copyText('Amirrezasaadi@proton.me', '$ email copied ✓') },
   { n: 'download resume.pdf', run: () => open('/static/resume.pdf', '_blank') },
   { n: 'meteor shower ✦', run: () => { meteorBurstUntil = performance.now() + 6000; toast('✦ meteor shower ✦'); } },
   { n: 'cycle theme (darkness/void)', run: () => cycleTheme() },
@@ -457,8 +479,8 @@ const answers = {
   whoami: `<b>amirreza_saadi</b> — backend dev (Go/C#/C++/SQL), ex-motorsazan intern, Tabriz`,
   skills: `Go 78 • C++ 74 • PostgreSQL 77 • MSSQL 71 • C# 66 • Linux 68 • Docker 63 • Python 58 • Kotlin 57`,
   xp: `<b>Motorsazan Tractorsazi</b> (Aug–Oct 2026): full-stack intern — ASP.NET MVC + MSSQL + DevExpress, JWT APIs, Swagger-tested. See #experience ↑`,
-  projects: `1) <b>lenslocked</b> (Go+PG+Docker) 2) <b>grpc-user-validation</b> (Go/gRPC) 3) <b>nodolist</b> (Kotlin) 4) <b>PHASE</b> (C++) 5) <b>this-website</b> (yes, this page)`,
-  contact: `email: amirrezasaadi0509@gmail.com • phone: +98 933 014 8482 • github.com/AmirrezaSaadi`,
+  projects: `1) <b>gaze-editor</b> (Go+Fyne) 2) <b>lenslocked</b> (Go+PG+Docker) 3) <b>nodolist</b> (Kotlin) 4) <b>PHASE</b> (C++) 5) <b>this-website</b> (yes, this page)`,
+  contact: `email: Amirrezasaadi@proton.me • phone: +98 933 014 8482 • github.com/AmirrezaSaadi`,
   edu: `B.Sc Computer Eng, Shahid Madani Univ (2023—), GPA 16.35 • ILI English C2 (2022)`,
   'go version': `go version go1.27 linux/amd64 — this site runs on net/http`,
   sudo: `<span class="cmd-err">[sudo] permission denied: visitor is not in the sudoers file ;)</span>`,

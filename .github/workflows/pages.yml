@@ -1,0 +1,70 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'static/**'
+      - 'templates/**'
+      - 'main.go'
+      - 'go.mod'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+      - name: Build static site
+        run: |
+          set -euo pipefail
+
+          go build -o /tmp/portfolio .
+          PORT=8080 /tmp/portfolio &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/api/health >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          mkdir -p _site/api _site/static
+          curl -fsS http://127.0.0.1:8080/ -o _site/index.html
+          cp -r static/. _site/static/
+          for endpoint in projects skills experience; do
+            curl -fsS "http://127.0.0.1:8080/api/$endpoint" -o "_site/api/$endpoint"
+          done
+          curl -fsS http://127.0.0.1:8080/api/health \
+            | jq '.uptime = "online"' > _site/api/health
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

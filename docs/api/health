@@ -1,7 +1,0 @@
-{
-  "go": "go1.27",
-  "server": "net/http",
-  "status": "online",
-  "time": "2026-12-18T21:35:43+03:30",
-  "uptime": "online"
-}

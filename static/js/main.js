@@ -368,9 +368,9 @@ document.querySelectorAll('.api-btn').forEach(b => {
     document.querySelectorAll('.api-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
     const ep = b.dataset.ep;
-    document.getElementById('apiTitle').textContent = 'GET ' + ep + ' — live';
+    document.getElementById('apiTitle').textContent = 'GET /' + ep + ' — live';
     const out = document.getElementById('apiOut');
-    out.textContent = '$ curl -s localhost:8080' + ep + ' | jq\n// fetching…';
+    out.textContent = '$ curl -s localhost:8080/' + ep + ' | jq\n// fetching…';
     try {
       const r = await fetch(ep); const j = await r.json();
       out.textContent = JSON.stringify(j, null, 2);
@@ -383,7 +383,7 @@ let bootT = Date.now();
 async function health() {
   const t0 = performance.now();
   try {
-    const r = await fetch('/api/health'); const j = await r.json();
+    const r = await fetch('api/health'); const j = await r.json();
     const ms = Math.round(performance.now() - t0);
     document.getElementById('serverPill').textContent = `● go net/http online • uptime ${j.uptime} • ${ms}ms`;
     document.getElementById('serverPill').classList.add('ok');
@@ -408,7 +408,7 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
   const payload = { name: f.name.value, email: f.email.value, message: f.message.value };
   btn.textContent = 'sending…'; btn.disabled = true;
   try {
-    const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const r = await fetch('api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     const j = await r.json();
     st.textContent = '$ ' + (j.message || 'sent ✓'); f.reset(); toast('message sent ✓');
   } catch {
@@ -435,10 +435,10 @@ const palCmds = [
   { n: 'open github ↗', run: () => open('https://github.com/AmirrezaSaadi', '_blank') },
   { n: 'open gaze-editor repo', run: () => open('https://github.com/AmirrezaSaadi/gaze-editor', '_blank') },
   { n: 'copy email', run: () => copyText('Amirrezasaadi@proton.me', '$ email copied ✓') },
-  { n: 'download resume.pdf', run: () => open('/static/resume.pdf', '_blank') },
+  { n: 'download resume.pdf', run: () => open('static/resume.pdf', '_blank') },
   { n: 'meteor shower ✦', run: () => { meteorBurstUntil = performance.now() + 6000; toast('✦ meteor shower ✦'); } },
   { n: 'cycle theme (darkness/void)', run: () => cycleTheme() },
-  { n: 'fetch /api/health', run: () => document.querySelector('[data-ep="/api/health"]').click() },
+  { n: 'fetch /api/health', run: () => document.querySelector('[data-ep="api/health"]').click() },
 ];
 let palSel = 0;
 function renderPal(q = '') {

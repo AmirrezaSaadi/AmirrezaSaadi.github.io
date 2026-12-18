@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/css/style.css?v={{.AssetV}}">
+<link rel="stylesheet" href="static/css/style.css?v={{.AssetV}}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
 </head>
 <body>
@@ -99,7 +99,7 @@
       <div class="hero-cta">
         <a href="#projects" class="btn primary magnetic">./view_projects.sh</a>
         <button class="btn ghost magnetic" id="copyEmailBtn">copy email</button>
-        <a href="/static/resume.pdf" target="_blank" class="btn ghost magnetic">wget resume.pdf (Persian)</a>
+        <a href="static/resume.pdf" target="_blank" class="btn ghost magnetic">wget resume.pdf (Persian)</a>
       </div>
       <div class="hero-meta mono">
         <span>{{.Location}}</span><span>{{.University}}</span>
@@ -315,10 +315,10 @@
   <section class="section reveal">
     <div class="sec-head"><span class="sec-num">06.</span><h2>api<span class="ext">.live</span></h2><span class="sec-line"></span><span class="mono dim">this page is served by Go — try it</span></div>
     <div class="api-grid">
-      <button class="api-btn mono" data-ep="/api/health">GET /api/health</button>
-      <button class="api-btn mono" data-ep="/api/skills">GET /api/skills</button>
-      <button class="api-btn mono" data-ep="/api/projects">GET /api/projects</button>
-      <button class="api-btn mono" data-ep="/api/experience">GET /api/experience</button>
+      <button class="api-btn mono" data-ep="api/health">GET /api/health</button>
+      <button class="api-btn mono" data-ep="api/skills">GET /api/skills</button>
+      <button class="api-btn mono" data-ep="api/projects">GET /api/projects</button>
+      <button class="api-btn mono" data-ep="api/experience">GET /api/experience</button>
     </div>
     <div class="code-window">
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title" id="apiTitle">response — click an endpoint ↑</span><button class="copy-btn mono" id="copyApiBtn">copy</button></div>
@@ -338,7 +338,7 @@
         <a class="c-row" href="tel:+989330148482"><span class="c-idx">02</span><span class="c-tag">[tel]</span><span>{{.Phone}}</span></a>
         <div class="c-row"><span class="c-idx">03</span><span class="c-tag">[loc]</span><span>{{.FullAddr}}</span></div>
         <a class="c-row" href="{{.Github}}" target="_blank"><span class="c-idx">04</span><span class="c-tag">[git]</span><span>github.com/AmirrezaSaadi</span></a>
-        <a class="c-row" href="/static/resume.pdf" target="_blank"><span class="c-idx">05</span><span class="c-tag">[cv]</span><span>resume.pdf — Persian version</span></a>
+        <a class="c-row" href="static/resume.pdf" target="_blank"><span class="c-idx">05</span><span class="c-tag">[cv]</span><span>resume.pdf — Persian version</span></a>
         <div class="server-pill mono" id="serverPill">● probing server…</div>
         <div class="c-await mono"><span class="p-neon">&gt;</span> awaiting transmission<span class="caret sm"></span></div>
       </div>
@@ -371,13 +371,13 @@
     <span>© {{.Year}} {{.Name}}</span>
     <span class="sb-hide">go net/http · no frameworks</span>
     <span>uptime: <b id="uptimeFoot">…</b></span>
-    <span><a href="/api/health" target="_blank">/api/health</a></span>
+    <span><a href="api/health" target="_blank">/api/health</a></span>
     <span class="sb-right">utf-8 · unix · <span id="footClock">--:--</span> · <a href="#top">↑ top</a></span>
   </div>
 </footer>
 
 <div id="toast" class="mono"></div>
 
-<script src="/static/js/main.js?v={{.AssetV}}"></script>
+<script src="static/js/main.js?v={{.AssetV}}"></script>
 </body>
 </html>

@@ -88,7 +88,7 @@ func portfolioData() Portfolio {
 		Military:   "Student exemption",
 		Year:       time.Now().Year(),
 		GoVer:      "go1.27",
-		AssetV:     "7",
+		AssetV:     "8",
 		Skills: []Skill{
 			{Name: "Golang", Level: 78, Icon: "Go", Color: "#00ADD8", Command: "go version", Sub: "net/http • gRPC • MVC"},
 			{Name: "C++", Level: 74, Icon: "C++", Color: "#659AD2", Command: "g++ --version", Sub: "Unix • terminal apps"},

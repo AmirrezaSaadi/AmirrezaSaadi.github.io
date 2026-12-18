@@ -480,7 +480,7 @@ const answers = {
   skills: `Go 78 • C++ 74 • PostgreSQL 77 • MSSQL 71 • C# 66 • Linux 68 • Docker 63 • Python 58 • Kotlin 57`,
   xp: `<b>Motorsazan Tractorsazi</b> (Aug–Oct 2026): full-stack intern — ASP.NET MVC + MSSQL + DevExpress, JWT APIs, Swagger-tested. See #experience ↑`,
   projects: `1) <b>gaze-editor</b> (Go+Fyne) 2) <b>lenslocked</b> (Go+PG+Docker) 3) <b>nodolist</b> (Kotlin) 4) <b>PHASE</b> (C++) 5) <b>this-website</b> (yes, this page)`,
-  contact: `email: Amirrezasaadi@proton.me • phone: +98 933 014 8482 • github.com/AmirrezaSaadi`,
+  contact: `email: Amirrezasaadi@proton.me • github.com/AmirrezaSaadi`,
   edu: `B.Sc Computer Eng, Shahid Madani Univ (2023—), GPA 16.35 • ILI English C2 (2022)`,
   'go version': `go version go1.27 linux/amd64 — this site runs on net/http`,
   sudo: `<span class="cmd-err">[sudo] permission denied: visitor is not in the sudoers file ;)</span>`,

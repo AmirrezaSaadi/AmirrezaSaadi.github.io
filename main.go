@@ -54,7 +54,6 @@ type Portfolio struct {
 	Name       string
 	Role       string
 	Email      string
-	Phone      string
 	Location   string
 	FullAddr   string
 	Github     string
@@ -77,7 +76,6 @@ func portfolioData() Portfolio {
 		Name:       "Amirreza Saadi",
 		Role:       "Backend Developer",
 		Email:      "Amirrezasaadi@proton.me",
-		Phone:      "+98 933 014 8482",
 		Location:   "Tabriz, Iran",
 		FullAddr:   "Tabriz, East Azerbaijan, Iran",
 		Github:     "https://github.com/AmirrezaSaadi",

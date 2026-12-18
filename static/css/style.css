@@ -228,7 +228,7 @@ main,nav,footer{position:relative;z-index:2}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* sections */
-.section{max-width:1200px;margin:0 auto;padding:64px 28px 10px;content-visibility:auto;contain-intrinsic-size:auto 900px}
+.section{max-width:1200px;margin:0 auto;padding:64px 28px 10px}
 .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:30px}
 .sec-num{font-family:var(--mono);color:var(--neon)}
 .sec-head h2{font-size:30px;font-weight:800;text-shadow:0 0 22px #8b5cf644} .sec-head h2 .ext{color:var(--neon);font-family:var(--mono);font-size:20px}

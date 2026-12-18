@@ -330,22 +330,28 @@ const toTermBtn = document.getElementById('toTerminalBtn');
 const pgSection = document.getElementById('playground');
 if (toTermBtn) {
   toTermBtn.addEventListener('click', () => {
-    const behavior = reducedMotion ? 'auto' : 'smooth';
-    const scrollToBottom = (smooth = false) => {
-      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth ? behavior : 'auto' });
+    const html = document.documentElement;
+    const bottom = () => Math.max(html.scrollHeight, document.body.scrollHeight);
+    const jumpToBottom = () => {
+      const prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, bottom());
+      html.style.scrollBehavior = prev;
     };
 
-    scrollToBottom(true);
+    if (reducedMotion) jumpToBottom();
+    else window.scrollTo({ top: bottom(), behavior: 'smooth' });
+
     setTimeout(() => {
       const pi = document.getElementById('playInput');
       if (pi) pi.focus({ preventScroll: true });
       // Mobile keyboards shrink or overlay the viewport after focus; re-pin
       // the page to the bottom so the terminal input stays visible.
-      scrollToBottom(false);
-      requestAnimationFrame(() => scrollToBottom(false));
+      jumpToBottom();
+      requestAnimationFrame(jumpToBottom);
       if (window.visualViewport) {
         const onResize = () => {
-          if (document.activeElement === pi) scrollToBottom(false);
+          if (document.activeElement === pi) jumpToBottom();
         };
         visualViewport.addEventListener('resize', onResize);
         setTimeout(() => visualViewport.removeEventListener('resize', onResize), 1200);

@@ -388,6 +388,8 @@ footer{margin-top:70px;border-top:1px solid var(--line-strong);background:#06051
   .id-grid{grid-template-columns:repeat(2,1fr)}
   .xp-stack{white-space:normal;overflow-x:visible}
   #mobileMenu{padding:10px 20px}
+  /* extra scroll room while the keyboard is open, so the terminal input clears it */
+  #playground:focus-within{padding-bottom:45vh;padding-bottom:45dvh}
 }
 @media(max-width:620px){
   .skills-grid,.proj-grid{grid-template-columns:1fr}

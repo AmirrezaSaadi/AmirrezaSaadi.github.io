@@ -328,34 +328,37 @@ document.getElementById('copyApiBtn').onclick = () => copyText(document.getEleme
 // ===== "click me" easter egg: floating shortcut straight to the terminal =====
 const toTermBtn = document.getElementById('toTerminalBtn');
 const pgSection = document.getElementById('playground');
+const pageHtml = document.documentElement;
+const jumpToPageBottom = () => {
+  const prev = pageHtml.style.scrollBehavior;
+  pageHtml.style.scrollBehavior = 'auto';
+  window.scrollTo(0, Math.max(pageHtml.scrollHeight, document.body.scrollHeight));
+  pageHtml.style.scrollBehavior = prev;
+};
+const playInput = document.getElementById('playInput');
+if (playInput) {
+  // Keep the terminal input above the on-screen keyboard while it is focused.
+  const pinInput = () => {
+    if (document.activeElement === playInput) jumpToPageBottom();
+  };
+  playInput.addEventListener('focus', () => {
+    if (window.visualViewport) visualViewport.addEventListener('resize', pinInput);
+    setTimeout(pinInput, 250);
+    setTimeout(pinInput, 600);
+  });
+  playInput.addEventListener('blur', () => {
+    if (window.visualViewport) visualViewport.removeEventListener('resize', pinInput);
+  });
+}
 if (toTermBtn) {
   toTermBtn.addEventListener('click', () => {
-    const html = document.documentElement;
-    const bottom = () => Math.max(html.scrollHeight, document.body.scrollHeight);
-    const jumpToBottom = () => {
-      const prev = html.style.scrollBehavior;
-      html.style.scrollBehavior = 'auto';
-      window.scrollTo(0, bottom());
-      html.style.scrollBehavior = prev;
-    };
-
-    if (reducedMotion) jumpToBottom();
-    else window.scrollTo({ top: bottom(), behavior: 'smooth' });
+    if (reducedMotion) jumpToPageBottom();
+    else window.scrollTo({ top: Math.max(pageHtml.scrollHeight, document.body.scrollHeight), behavior: 'smooth' });
 
     setTimeout(() => {
-      const pi = document.getElementById('playInput');
-      if (pi) pi.focus({ preventScroll: true });
-      // Mobile keyboards shrink or overlay the viewport after focus; re-pin
-      // the page to the bottom so the terminal input stays visible.
-      jumpToBottom();
-      requestAnimationFrame(jumpToBottom);
-      if (window.visualViewport) {
-        const onResize = () => {
-          if (document.activeElement === pi) jumpToBottom();
-        };
-        visualViewport.addEventListener('resize', onResize);
-        setTimeout(() => visualViewport.removeEventListener('resize', onResize), 1200);
-      }
+      if (playInput) playInput.focus({ preventScroll: true });
+      jumpToPageBottom();
+      requestAnimationFrame(jumpToPageBottom);
       toast("you found the terminal — try 'help' ✦");
     }, reducedMotion ? 0 : 650);
   });

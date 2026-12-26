@@ -1,68 +1,38 @@
-# Amirreza Saadi — Dev Portfolio
+# amirrezasaadi.github.io
+
+Personal site. The page at the root is a self-contained pixel-terminal CV: one HTML file, no build step, no frameworks, fonts and icons inlined.
+
+Live: https://amirrezasaadi.github.io/
 
 ## Structure
 
 ```
-portfolio-amirreza-saadi/
-├── main.go              # Go server: HTML + /api/* (health, projects, skills, contact)
-├── go.mod
-├── templates/index.html  # portfolio page (Go templates)
-├── demo/index.html        # /demo — self-contained pixel-terminal CV (no build step)
-├── static/css/style.css   # dev-theme: matrix bg, terminals, glitch, glass cards
-├── static/js/main.js      # matrix rain, typing, tilt, playground terminal, API ping
-├── Dockerfile
-└── README.md
+.
+├── index.html                    # the CV (served at the domain root)
+├── static/resume.pdf             # résumé, linked from the contact slide
+├── demo/index.html               # old /demo URL -> redirects to /
+├── cv/index.html                 # /cv -> redirects to /
+├── legacy/                       # old Go portfolio, ARCHIVED (not used anymore)
+└── .github/workflows/pages.yml   # copies the files into _site/ and deploys to Pages
 ```
 
-## Run
+## Editing
 
-```bash
-cd ~/Desktop/portfolio-amirreza-saadi
-go run .
-# → http://localhost:8080
-```
+Everything lives in `index.html`:
 
-Custom port:
+- content arrays at the top of `<script>`: `SKILLS`, `SKILL_MORE`, `TRACK`, `PROJECTS`, `PROFILE`
+- the hand-drawn 5×7 bitmap font and the canvas wordmark / starfield
+- the styles, inlined in `<style>`
 
-```bash
-PORT=3000 go run .
-```
+Pushing to `main` deploys it. The workflow only copies files — there is no build step.
 
-Build binary:
+## legacy/ — not used anymore
 
-```bash
-go build -o portfolio . && ./portfolio
-```
+`legacy/` is the previous portfolio: a Go server (`main.go`) that rendered a one-page site from Go templates and served `/api/health`, `/api/projects`, `/api/skills`, `/api/experience` and `/api/contact`, plus a dev-theme CSS/JS bundle and a Dockerfile.
 
-Docker:
-
-```bash
-docker build -t portfolio .
-docker run -p 8080:8080 portfolio
-```
-
-## API
-
-| Route | Method | Description |
-|---|---|---|
-| `/` | GET | portfolio page |
-| `/api/health` | GET | `{status, uptime, go, time}` — live proof the Go server runs |
-| `/api/projects` | GET | project list as JSON |
-| `/api/skills` | GET | skills as JSON |
-| `/api/contact` | POST | `{name,email,message}` → logged server-side |
-
-## Features
-
-- Boot-sequence preloader, matrix-rain canvas, cursor glow, grid overlay
-- Glitch name, typed roles (`Backend Developer / Golang Engineer / …`), live fake shell
-- Animated skill bars, counters, tilt cards, scroll reveal
-- Real Go template data
-- Interactive playground terminal: try `help`, `whoami`, `skills`, `go version`
-- Contact form POSTs to Go backend; server uptime shown in hero + footer
-- Fully responsive + mobile menu
+It was retired when the pixel CV became the site. It is **not built, not deployed, not linked and not maintained** — it is kept only for reference (and as a Go sample). Don't update content there; the CV's data lives in `index.html`.
 
 ## Contact
 
 - Email: Amirrezasaadi@proton.me
 - GitHub: https://github.com/AmirrezaSaadi
-- Location: Tabriz, East Azerbaijan, Iran

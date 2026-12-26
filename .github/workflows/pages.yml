@@ -1,14 +1,13 @@
-name: Deploy portfolio to GitHub Pages
+name: Deploy site to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - 'static/**'
-      - 'templates/**'
+      - 'index.html'
       - 'demo/**'
-      - 'main.go'
-      - 'go.mod'
+      - 'cv/**'
+      - 'static/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -26,34 +25,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: 'stable'
-      - name: Build static site
+      - name: Assemble site
         run: |
           set -euo pipefail
-
-          go build -o /tmp/portfolio .
-          PORT=8080 /tmp/portfolio &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-
-          for _ in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:8080/api/health >/dev/null; then
-              break
-            fi
-            sleep 0.5
-          done
-
-          mkdir -p _site/api _site/static _site/demo
-          curl -fsS http://127.0.0.1:8080/ -o _site/index.html
-          cp -r static/. _site/static/
+          mkdir -p _site/demo _site/cv _site/static
+          cp index.html _site/index.html
           cp -r demo/. _site/demo/
-          for endpoint in projects skills experience; do
-            curl -fsS "http://127.0.0.1:8080/api/$endpoint" -o "_site/api/$endpoint"
-          done
-          curl -fsS http://127.0.0.1:8080/api/health \
-            | jq '.uptime = "online"' > _site/api/health
+          cp -r cv/. _site/cv/
+          cp -r static/. _site/static/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

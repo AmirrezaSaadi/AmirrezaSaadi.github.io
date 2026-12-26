@@ -1,0 +1,5 @@
+#app{position:static;overflow:visible}
+  .slide{position:relative;opacity:1;visibility:visible;transform:none;min-height:100vh;pointer-events:auto}
+  .hud,.hud-foot,#bg{display:none}
+  .reveal{opacity:1;transform:none}
+  section{display:block}

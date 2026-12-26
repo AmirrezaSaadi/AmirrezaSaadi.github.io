@@ -170,6 +170,9 @@ h1,h2,h3,p,dl,dd{margin:0}
 .card-title{margin:16px 0 13px;font-weight:400;line-height:0;min-height:30px;display:flex;align-items:center;position:relative;z-index:1}
 .card-title .px{color:var(--ink);transition:color .2s}
 .card:hover .card-title .px{color:var(--accent)}
+.card-title--more{gap:12px}
+.card-title--more .card-plus{display:inline-flex;color:var(--accent)}
+.card-title--more .card-plus .px{color:var(--accent)}
 .card-desc{font-size:12.5px;line-height:1.68;color:var(--muted);flex:1;position:relative;z-index:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 12px;position:relative;z-index:1}
 .tags li{font-size:10px;letter-spacing:.08em;padding:4px 7px 3px;border:1px solid rgba(236,236,240,.26);color:var(--muted)}
@@ -498,6 +501,7 @@ var ACCENT = '#39c6ea';
 /* ================= 5x7 bitmap typeface (hand-drawn) ================= */
 var GW = 5, GH = 7;
 var G = {
+  '+':['.....','..#..','..#..','#####','..#..','..#..','.....'],
   'A':['.###.','#...#','#...#','#####','#...#','#...#','#...#'],
   'B':['####.','#...#','#...#','####.','#...#','#...#','####.'],
   'C':['.###.','#...#','#....','#....','#....','#...#','.###.'],
@@ -1020,7 +1024,7 @@ function renderProjects(dir){
     more.style.animationDelay = (mi * 80) + 'ms';
     more.innerHTML =
       '<div class="card-top"><span><span class="sl">//</span> more</span><span>github</span></div>' +
-      '<h3 class="card-title"><span data-px="ALL REPOS" data-cell="4"></span></h3>' +
+      '<h3 class="card-title card-title--more"><span data-px="ALL REPOS" data-cell="4"></span><span class="card-plus" data-px="+" data-cell="4" aria-hidden="true"></span></h3>' +
       '<p class="card-desc">12+ public repositories: Go services, gRPC microservices, Kotlin apps, C++ tooling. Everything I ship lives on GitHub.</p>' +
       '<ul class="tags"><li>GO</li><li>GRPC</li><li>KOTLIN</li><li>C++</li></ul>' +
       '<span class="card-go" aria-hidden="true">\u2192</span>';

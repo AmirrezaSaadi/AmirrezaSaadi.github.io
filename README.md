@@ -10,7 +10,6 @@ Live: https://amirrezasaadi.github.io/
 .
 ├── index.html                    # the CV (served at the domain root)
 ├── static/resume.pdf             # résumé, linked from the contact slide
-├── demo/index.html               # old /demo URL -> redirects to /
 ├── cv/index.html                 # /cv -> redirects to /
 ├── legacy/                       # old Go portfolio, ARCHIVED (not used anymore)
 └── .github/workflows/pages.yml   # copies the files into _site/ and deploys to Pages

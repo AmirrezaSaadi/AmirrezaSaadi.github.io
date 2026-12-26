@@ -42,15 +42,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 
 /* ---------- backdrop ---------- */
 #bg{position:fixed;inset:0;z-index:0;display:block;pointer-events:none}
-body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
-  background-image:linear-gradient(rgba(236,236,240,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(236,236,240,.04) 1px,transparent 1px);
-  background-size:36px 36px;
-  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 0%,rgba(0,0,0,.5) 55%,transparent 100%);
-  mask-image:radial-gradient(ellipse at 50% 45%,#000 0%,rgba(0,0,0,.5) 55%,transparent 100%);}
-body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px);}
-.vignette{position:fixed;inset:0;z-index:3;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 48%,transparent 52%,rgba(0,0,0,.6) 100%)}
+
+
 
 /* ---------- HUD ---------- */
 #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:9;
@@ -160,52 +153,34 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
   animation:cardIn .5s cubic-bezier(.2,.7,.2,1) backwards}
 .card:hover{transform:translate(-4px,-4px);box-shadow:13px 13px 0 var(--accent);border-color:var(--accent)}
 .card:focus-within{outline:2px solid var(--accent);outline-offset:3px}
-.card::before{content:"";position:absolute;left:0;right:0;top:0;height:52%;pointer-events:none;z-index:0;
-  background:linear-gradient(180deg,transparent,rgba(57,198,234,.13) 62%,transparent);
-  transform:translateY(-150%);transition:transform .62s cubic-bezier(.2,.7,.2,1)}
-.card:hover::before{transform:translateY(300%)}
 @keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes cardInNext{from{opacity:0;transform:translateX(38px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes cardInPrev{from{opacity:0;transform:translateX(-38px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes cardOutNext{to{opacity:0;transform:translateX(-30px) scale(.985)}}
-@keyframes cardOutPrev{to{opacity:0;transform:translateX(30px) scale(.985)}}
+@keyframes cardInNext{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:none}}
+@keyframes cardInPrev{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:none}}
+@keyframes cardOutNext{to{opacity:0;transform:translateX(-30px)}}
+@keyframes cardOutPrev{to{opacity:0;transform:translateX(30px)}}
 .card.in-next{animation-name:cardInNext}
 .card.in-prev{animation-name:cardInPrev}
 .proj-grid{position:relative}
 .proj-grid.out-next .card{animation:cardOutNext .18s cubic-bezier(.5,0,.9,.4) forwards;animation-delay:calc(var(--i,0) * 26ms) !important}
 .proj-grid.out-prev .card{animation:cardOutPrev .18s cubic-bezier(.5,0,.9,.4) forwards;animation-delay:calc(var(--i,0) * 26ms) !important}
-.proj-grid::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;pointer-events:none}
-.proj-grid.out-next::after,.proj-grid.out-prev::after{animation:sweep .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes sweep{0%{opacity:0;transform:translateY(0)}22%{opacity:.95}100%{opacity:0;transform:translateY(340px)}}
 #projCount.flip{animation:cntFlip .45s ease}
 @keyframes cntFlip{0%{opacity:.12}55%{opacity:.6}100%{opacity:1}}
 .card-top{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.02em;color:var(--dim);position:relative;z-index:1}
 .card-top span:last-child{color:var(--accent);letter-spacing:.1em}
-.card-title{margin:16px 0 13px;font-weight:400;line-height:0;min-height:30px;display:flex;align-items:center;position:relative;z-index:1;
-  transition:transform .26s cubic-bezier(.2,.7,.2,1)}
+.card-title{margin:16px 0 13px;font-weight:400;line-height:0;min-height:30px;display:flex;align-items:center;position:relative;z-index:1}
 .card-title .px{color:var(--ink);transition:color .2s}
-.card:hover .card-title{transform:translateX(4px)}
-.card:hover .card-title .px{color:var(--accent);animation:titleGlitch .34s steps(2,end) 1}
-@keyframes titleGlitch{0%{transform:translate(0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,0)}100%{transform:none}}
+.card:hover .card-title .px{color:var(--accent)}
 .card-desc{font-size:12.5px;line-height:1.68;color:var(--muted);flex:1;position:relative;z-index:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 12px;position:relative;z-index:1}
-.tags li{font-size:10px;letter-spacing:.08em;padding:4px 7px 3px;border:1px solid rgba(236,236,240,.26);color:var(--muted);
-  transition:border-color .25s,color .25s,background .25s}
-.card:hover .tags li{border-color:rgba(57,198,234,.55);color:var(--ink)}
+.tags li{font-size:10px;letter-spacing:.08em;padding:4px 7px 3px;border:1px solid rgba(236,236,240,.26);color:var(--muted)}
 .card-link{position:absolute;inset:0;z-index:2;text-decoration:none;font-size:1px;color:transparent}
 .card-link:focus-visible{outline:none}
 .card-go{position:absolute;right:20px;bottom:15px;z-index:3;pointer-events:none;color:var(--accent);font-size:18px;line-height:1;
-  transition:transform .28s cubic-bezier(.2,.7,.2,1),text-shadow .28s}
-.card:hover .card-go{transform:translateX(6px);text-shadow:0 0 16px rgba(57,198,234,.9)}
-.card--more{background:rgba(57,198,234,.04);border-style:dashed;border-color:rgba(236,236,240,.42);box-shadow:none;text-decoration:none}
-.card--more:hover{background:rgba(57,198,234,.08);border-color:var(--accent);box-shadow:13px 13px 0 var(--accent)}
+  transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-go{transform:translateX(6px)}
+.card--more{background:rgba(57,198,234,.03);border-style:dashed;border-color:rgba(236,236,240,.38);box-shadow:none;text-decoration:none}
+.card--more:hover{background:rgba(57,198,234,.07);border-color:var(--accent);box-shadow:13px 13px 0 var(--accent)}
 .card--more .card-top span:last-child{color:var(--accent)}
-.card-all{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;position:relative;z-index:1}
-.card-plus{display:block;font-size:84px;font-weight:300;line-height:.78;color:var(--accent);margin-bottom:2px;
-  transition:transform .42s cubic-bezier(.2,.7,.2,1),text-shadow .3s}
-.card--more:hover .card-plus{transform:scale(1.12);text-shadow:0 0 28px rgba(57,198,234,.6)}
-.card-all-t{font-size:12.5px;letter-spacing:.02em;color:var(--ink)}
-.card-all-s{font-size:10.5px;color:var(--muted)}
 
 
 
@@ -302,8 +277,6 @@ a.tile-value:hover{color:var(--accent)}
   .proj-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(82vw,340px);overflow-x:auto;scroll-snap-type:x mandatory;
     gap:16px;margin-top:22px;padding:6px 12px 16px 2px;-webkit-overflow-scrolling:touch}
   .card{scroll-snap-align:center;min-height:0;animation:none;padding:18px 18px 22px}
-  .card--more{min-height:300px}
-  .proj-grid::after{display:none}
   .card-desc{flex:none}
   .tiles{grid-template-columns:1fr;gap:16px;max-width:460px;padding-bottom:6px}
   .tile{min-height:0}
@@ -345,7 +318,7 @@ a.tile-value:hover{color:var(--accent)}
 <noscript><style>
   #app{position:static;overflow:visible}
   .slide{position:relative;opacity:1;visibility:visible;transform:none;min-height:100vh;pointer-events:auto}
-  .hud,.hud-foot,.vignette,#bg{display:none}
+  .hud,.hud-foot,#bg{display:none}
   .reveal{opacity:1;transform:none}
   section{display:block}
 </style></noscript>
@@ -383,7 +356,6 @@ a.tile-value:hover{color:var(--accent)}
   <span class="foot-r">OPEN TO WORK — REMOTE / TABRIZ</span>
 </footer>
 
-<div class="vignette" aria-hidden="true"></div>
 
 <main id="app">
 
@@ -761,20 +733,22 @@ function drawWordmark(t, force){
 var bg = $('#bg');
 var bctx = bg.getContext('2d');
 var parts = [];
-var DUST = ['#ececf0', '#9a9aa8', '#74747f', '#3f3f48'];
+var dustT = 0;
+var DUST = ['#ececf0', '#c9c9d4', '#8e8e9c', '#5a5a66'];
 function spawnPart(initial){
-  var accent = Math.random() < 0.1;
+  var r = Math.random(), tier = Math.random();
+  var a = tier < 0.62 ? 0.10 + Math.random() * 0.14 : (tier < 0.92 ? 0.34 + Math.random() * 0.24 : 0.66 + Math.random() * 0.24);
   return {
     x:Math.random() * window.innerWidth,
     y:initial ? Math.random() * window.innerHeight : -12,
-    vy:7 + Math.random() * 24,
-    vx:(Math.random() - 0.5) * 7,
-    size:Math.random() < 0.8 ? 2 : 3,
+    vy:3 + Math.random() * 16,
+    vx:(Math.random() - 0.5) * 5,
+    size:tier < 0.62 ? (r < 0.6 ? 1 : 2) : (r < 0.88 ? 2 : 3),
     color:DUST[(Math.random() * DUST.length) | 0],
-    accent:accent,
-    a:0.1 + Math.random() * 0.3,
+    accent:r > 0.88,
+    a:a,
     tw:Math.random() * 6.283,
-    tws:0.5 + Math.random() * 1.4
+    tws:0.4 + Math.random() * 1.1
   };
 }
 function resizeBg(){
@@ -785,22 +759,23 @@ function resizeBg(){
   bg.style.width = w + 'px';
   bg.style.height = h + 'px';
   bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  var n = Math.round(Math.min(80, Math.max(30, w / 20)));
+  var n = Math.round(Math.min(170, Math.max(60, w / 11)));
   parts = [];
   for (var i = 0; i < n; i++) parts.push(spawnPart(true));
   drawDust(0, true);
 }
 function drawDust(dt, stat){
   var w = window.innerWidth, h = window.innerHeight;
+  if (!stat) dustT += dt;
   bctx.clearRect(0, 0, w, h);
   for (var i = 0; i < parts.length; i++){
     var p = parts[i];
     if (!stat){
       p.y += p.vy * dt;
-      p.x += p.vx * dt + Math.sin(dt * 0 + p.tw) * 0.05;
+      p.x += p.vx * dt;
       if (p.y > h + 8 || p.x < -12 || p.x > w + 12){ parts[i] = spawnPart(false); parts[i].y = -10; parts[i].x = Math.random() * w; continue; }
     }
-    bctx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin((stat ? i : p.tw) * 1.3 + p.tw));
+    bctx.globalAlpha = Math.min(1, p.a * (0.78 + 0.22 * Math.sin(dustT * p.tws + p.tw)));
     bctx.fillStyle = p.accent ? ACCENT : p.color;
     bctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
   }
@@ -1045,9 +1020,9 @@ function renderProjects(dir){
     more.style.animationDelay = (mi * 80) + 'ms';
     more.innerHTML =
       '<div class="card-top"><span><span class="sl">//</span> more</span><span>github</span></div>' +
-      '<div class="card-all"><span class="card-plus" aria-hidden="true">+</span>' +
-      '<div class="card-all-t">view all repositories</div>' +
-      '<div class="card-all-s">12+ public repos \u00b7 forks \u00b7 wip</div></div>' +
+      '<h3 class="card-title"><span data-px="ALL REPOS" data-cell="4"></span></h3>' +
+      '<p class="card-desc">12+ public repositories: Go services, gRPC microservices, Kotlin apps, C++ tooling. Everything I ship lives on GitHub.</p>' +
+      '<ul class="tags"><li>GO</li><li>GRPC</li><li>KOTLIN</li><li>C++</li></ul>' +
       '<span class="card-go" aria-hidden="true">\u2192</span>';
     grid.appendChild(more);
   }

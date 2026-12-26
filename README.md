@@ -7,6 +7,7 @@ portfolio-amirreza-saadi/
 ├── main.go              # Go server: HTML + /api/* (health, projects, skills, contact)
 ├── go.mod
 ├── templates/index.html  # portfolio page (Go templates)
+├── demo/index.html        # /demo — self-contained pixel-terminal CV (no build step)
 ├── static/css/style.css   # dev-theme: matrix bg, terminals, glitch, glass cards
 ├── static/js/main.js      # matrix rain, typing, tilt, playground terminal, API ping
 ├── Dockerfile

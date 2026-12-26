@@ -6,6 +6,7 @@ on:
     paths:
       - 'static/**'
       - 'templates/**'
+      - 'demo/**'
       - 'main.go'
       - 'go.mod'
       - '.github/workflows/pages.yml'
@@ -44,9 +45,10 @@ jobs:
             sleep 0.5
           done
 
-          mkdir -p _site/api _site/static
+          mkdir -p _site/api _site/static _site/demo
           curl -fsS http://127.0.0.1:8080/ -o _site/index.html
           cp -r static/. _site/static/
+          cp -r demo/. _site/demo/
           for endpoint in projects skills experience; do
             curl -fsS "http://127.0.0.1:8080/api/$endpoint" -o "_site/api/$endpoint"
           done

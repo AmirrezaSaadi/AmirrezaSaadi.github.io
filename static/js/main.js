@@ -719,6 +719,6 @@ setHud();
 resetScroll();
 setTimeout(resetScroll, 60);
 if (!reduce) window.requestAnimationFrame(frame);
-if (window.console && console.log) console.log('%cAmirreza Saadi — backend developer (Go · C++ · PostgreSQL) — github.com/AmirrezaSaadi', 'color:#39c6ea');
+if (window.console && console.log) console.log('%cAmirreza Saadi — backend developer (Go · PostgreSQL · Docker) — github.com/AmirrezaSaadi', 'color:#39c6ea');
 
 })();

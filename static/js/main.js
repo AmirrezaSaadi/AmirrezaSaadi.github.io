@@ -127,11 +127,11 @@ function hydratePx(root){
 /* ================= content ================= */
 var SKILLS = [
   { name:'GOLANG', sub:'net/http, gRPC, MVC, Fyne', lvl:78 },
-  { name:'POSTGRESQL', sub:'schema design, indexing, tuning', lvl:77 },
   { name:'C++', sub:'Unix tooling, terminal apps, data structures', lvl:74 },
+  { name:'POSTGRESQL', sub:'schema design, indexing, tuning', lvl:77 },
+  { name:'PYTHON', sub:'scripting, tooling, automation', lvl:58 },
   { name:'LINUX', sub:'services, shell, Docker runtime', lvl:68 },
-  { name:'C#', sub:'ASP.NET MVC, Web API, DevExpress', lvl:66 },
-  { name:'PYTHON', sub:'scripting, tooling, automation', lvl:58 }
+  { name:'C#', sub:'ASP.NET MVC, Web API, DevExpress', lvl:66 }
 ];
 var SKILL_MORE = ['MSSQL','DOCKER','gRPC','REST','JWT','SWAGGER','KOTLIN','JETPACK COMPOSE','ROOM','MARIADB','GIT'];
 var TRACK = [
@@ -160,9 +160,9 @@ var PROJECTS = [
 ];
 var PROFILE = [
   ['role',      '"backend developer"'],
-  ['focus',     '["go", "grpc", "postgresql"]'],
-  ['stack',     '["rest", "jwt", "docker", "linux", "git"]'],
-  ['also',      '["c#", "asp.net", "swagger", "python"]'],
+  ['focus',     '["go", "c++", "postgresql"]'],
+  ['stack',     '["python", "linux", "c#", "docker", "git"]'],
+  ['also',      '["grpc", "rest", "jwt", "swagger"]'],
   ['school',    '"shahid madani university of azerbaijan"'],
   ['gpa',       '"4+ / 5"'],
   ['english',   '"cefr c2 \u00b7 ili advanced (2022)"'],
@@ -542,7 +542,7 @@ function renderProjects(dir){
       '<div class="card-top"><span><span class="sl">//</span> more</span><span>github</span></div>' +
       '<h3 class="card-title card-title--more"><span data-px="ALL REPOS" data-cell="4"></span><span class="card-plus" data-px="+" data-cell="4" aria-hidden="true"></span></h3>' +
       '<p class="card-desc">12+ public repositories: Go services, gRPC microservices, Kotlin apps, C++ tooling. Everything I ship lives on GitHub.</p>' +
-      '<ul class="tags"><li>GO</li><li>KOTLIN</li><li>C++</li><li>PYTHON</li><li>C#</li><li>GODOT</li></ul>' +
+      '<ul class="tags"><li>GO</li><li>C++</li><li>PYTHON</li><li>C#</li><li>KOTLIN</li><li>GODOT</li></ul>' +
       '<span class="card-go" aria-hidden="true">\u2192</span>';
     grid.appendChild(more);
   }
@@ -719,6 +719,6 @@ setHud();
 resetScroll();
 setTimeout(resetScroll, 60);
 if (!reduce) window.requestAnimationFrame(frame);
-if (window.console && console.log) console.log('%cAmirreza Saadi — backend developer (Go · gRPC · PostgreSQL) — github.com/AmirrezaSaadi', 'color:#39c6ea');
+if (window.console && console.log) console.log('%cAmirreza Saadi — backend developer (Go · C++ · PostgreSQL) — github.com/AmirrezaSaadi', 'color:#39c6ea');
 
 })();

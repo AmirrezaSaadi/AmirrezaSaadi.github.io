@@ -99,8 +99,10 @@ function pixelEl(text, cell){
   return el;
 }
 function pxFactor(){
-  var w = window.innerWidth;
-  return w < 600 ? 0.68 : w < 900 ? 0.8 : w < 1240 ? 0.9 : 1;
+  var w = window.innerWidth, h = window.innerHeight;
+  var f = w < 600 ? 0.68 : w < 900 ? 0.8 : w < 1240 ? 0.9 : 1;
+  if (w >= 981 && h < 720) f *= 0.82;
+  return f;
 }
 function hydratePx(root){
   $$('[data-px]', root || document).forEach(function(el){
@@ -353,6 +355,11 @@ window.addEventListener('wheel', function(e){
   if (e.ctrlKey) return;
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   if (performance.now() < lockUntil) return;
+  var sc = e.target && e.target.closest ? e.target.closest('[data-scroll]') : null;
+  if (sc && sc.scrollHeight > sc.clientHeight + 2){
+    var canUp = sc.scrollTop > 2, canDown = sc.scrollTop + sc.clientHeight < sc.scrollHeight - 2;
+    if ((e.deltaY > 0 && canDown) || (e.deltaY < 0 && canUp)) return;
+  }
   if (wheelAcc !== 0 && (wheelAcc > 0) !== (e.deltaY > 0)) wheelAcc = 0;
   wheelAcc += e.deltaY;
   clearTimeout(wheelT);
@@ -535,7 +542,7 @@ function renderProjects(dir){
       '<div class="card-top"><span><span class="sl">//</span> more</span><span>github</span></div>' +
       '<h3 class="card-title card-title--more"><span data-px="ALL REPOS" data-cell="4"></span><span class="card-plus" data-px="+" data-cell="4" aria-hidden="true"></span></h3>' +
       '<p class="card-desc">12+ public repositories: Go services, gRPC microservices, Kotlin apps, C++ tooling. Everything I ship lives on GitHub.</p>' +
-      '<ul class="tags"><li>GO</li><li>GRPC</li><li>KOTLIN</li><li>C++</li></ul>' +
+      '<ul class="tags"><li>GO</li><li>KOTLIN</li><li>C++</li><li>PYTHON</li><li>C#</li><li>GODOT</li></ul>' +
       '<span class="card-go" aria-hidden="true">\u2192</span>';
     grid.appendChild(more);
   }
